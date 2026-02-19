@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Pingüino cute</title>
+<style>
+  body {
+    background: linear-gradient(#bfe7ff, #ffffff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+  }
+
+  .scene {
+    position: relative;
+    width: 260px;
+    height: 360px;
+  }
+
+  .penguin {
+    position: absolute;
+    bottom: 40px;
+    left: 40px;
+    animation: jump 1.6s infinite ease-in-out;
+    z-index: 2;
+  }
+
+  .body {
+    width: 90px;
+    height: 120px;
+    background: #111;
+    border-radius: 45px 45px 35px 35px;
+    position: relative;
+  }
+
+  .belly {
+    width: 55px;
+    height: 75px;
+    background: #fff;
+    border-radius: 30px;
+    position: absolute;
+    bottom: 10px;
+    left: 17px;
+  }
+
+  .eye {
+    width: 8px;
+    height: 8px;
+    background: #fff;
+    border-radius: 50%;
+    position: absolute;
+    top: 26px;
+  }
+  .eye.left { left: 26px; }
+  .eye.right { right: 26px; }
+
+  /* Pico visible */
+  .beak {
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 14px solid orange;
+    position: absolute;
+    top: 38px;
+    left: 37px;
+    z-index: 3;
+    filter: drop-shadow(0 1px 0 rgba(0,0,0,0.4));
+  }
+
+  /* Alas discretas */
+  .flipper {
+    width: 18px;
+    height: 38px;
+    background: #111;
+    border-radius: 18px;
+    position: absolute;
+    top: 55px;
+    transform-origin: top center;
+    animation: flapSoft 1.6s infinite ease-in-out;
+    z-index: 2;
+  }
+  .flipper.left { left: -8px; }
+  .flipper.right { right: -8px; }
+
+  .feet {
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+  }
+
+  .foot {
+    width: 20px;
+    height: 20px;
+    background: orange;
+    border-radius: 10px;
+  }
+
+  .heart {
+    position: absolute;
+    bottom: 170px;
+    left: 80px;
+    font-size: 26px;
+    opacity: 0;
+    animation: heart 1.6s infinite ease-out;
+    z-index: 3;
+  }
+
+  .igloo {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    width: 140px;
+    height: 100px;
+    z-index: 1;
+  }
+
+  .igloo-body {
+    width: 100%;
+    height: 80px;
+    background: linear-gradient(#f7fbff, #dfe9f3);
+    border-radius: 80px 80px 10px 10px;
+    position: absolute;
+    bottom: 0;
+    border: 3px solid #cfd8e3;
+    box-shadow: inset 0 6px 0 rgba(255,255,255,0.8);
+  }
+
+  .roof {
+    width: 140px;
+    height: 60px;
+    background: linear-gradient(#ffffff, #e7f1fb);
+    border-radius: 80px 80px 0 0;
+    position: absolute;
+    top: -28px;
+    left: 0;
+    border: 3px solid #cfd8e3;
+    border-bottom: none;
+  }
+
+  .snow-bricks {
+    position: absolute;
+    bottom: 18px;
+    left: 10px;
+    width: 120px;
+    height: 50px;
+    background:
+      repeating-linear-gradient(
+        90deg,
+        transparent 0 18px,
+        rgba(180,200,220,0.5) 18px 20px
+      ),
+      repeating-linear-gradient(
+        0deg,
+        transparent 0 14px,
+        rgba(180,200,220,0.5) 14px 16px
+      );
+    border-radius: 60px 60px 10px 10px;
+    pointer-events: none;
+  }
+
+  .door {
+    width: 44px;
+    height: 52px;
+    background: linear-gradient(#cfd8e3, #b7c2d0);
+    border-radius: 22px 22px 6px 6px;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: inset 0 4px 0 rgba(255,255,255,0.7);
+  }
+
+  .door::after {
+    content: "";
+    position: absolute;
+    width: 24px;
+    height: 28px;
+    background: rgba(0,0,0,0.15);
+    border-radius: 12px 12px 4px 4px;
+    bottom: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  @keyframes jump {
+    0%   { transform: translateY(0); }
+    50%  { transform: translateY(-70px); }
+    100% { transform: translateY(0); }
+  }
+
+  /* Animación suave de alas */
+  @keyframes flapSoft {
+    0%   { transform: rotate(10deg); }
+    50%  { transform: rotate(-12deg); }
+    100% { transform: rotate(10deg); }
+  }
+
+  @keyframes heart {
+    0% {
+      opacity: 0;
+      transform: translateY(0) scale(0.5);
+    }
+    30% { opacity: 1; }
+    100% {
+      opacity: 0;
+      transform: translateY(-140px) scale(1.2);
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="scene">
+  <div class="penguin">
+    <div class="body">
+      <div class="eye left"></div>
+      <div class="eye right"></div>
+      <div class="beak"></div>
+      <div class="flipper left"></div>
+      <div class="flipper right"></div>
+      <div class="belly"></div>
+      <div class="feet">
+        <div class="foot"></div>
+        <div class="foot"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="igloo">
+    <div class="igloo-body"></div>
+    <div class="snow-bricks"></div>
+    <div class="door"></div>
+  </div>
+
+  <div class="heart">❤️</div>
+</div>
+
+<script>
+  const heart = document.querySelector('.heart');
+  setInterval(() => {
+    heart.style.animation = 'none';
+    heart.offsetHeight;
+    heart.style.animation = 'heart 1.6s ease-out';
+  }, 1600);
+</script>
+
+</body>
+</html>
